@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الخروج - SM State</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0f172a; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        h1 { color: #f87171; font-size: 2.5rem; }
+        .box { background: #1e293b; padding: 2rem; border-radius: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1>تم تسجيل الخروج بنجاح</h1>
+        <p>نراك قريباً في وزارة الداخلية، SM State.</p>
+    </div>
+
+    <script>
+        // إرسال تنبيه الخروج للديسكورد فور فتح الصفحة
+        async function logoutNotify() {
+            const webhookURL = "https://discord.com/api/webhooks/1508221494776299621/zu5j3A3vrPBOzKCttRJSpZ-ccsB8VeTxdSsBe17ew4KO9ZgyNMmJBsrOTjcCtSgJTHRf";
+            
+            await fetch(webhookURL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    content: "⚠️ تنبيه: تم تسجيل خروج مستخدم من الموقع."
+                })
+            });
+        }
+        
+        // تشغيل الوظيفة
+        logoutNotify();
+    </script>
+</body>
+</html>
